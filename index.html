@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramy Amer | Systems, AI & Automation Engineering Portfolio</title>
+<meta name="description" content="معرض الأعمال التقنية لرامي عامر — هندسة الأنظمة، الذكاء الاصطناعي، الأتمتة، ومحركات إنتاج الفيديو البرمجية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070e1a;
+  --bg-elevated: #0d1829;
+  --bg-card: rgba(16, 29, 48, 0.72);
+  --border: rgba(148, 179, 206, 0.14);
+  --border-strong: rgba(20, 184, 166, 0.42);
+  --text: #eaf1f8;
+  --text-muted: #93a7be;
+  --navy: #142840;
+  --teal: #14b8a6;
+  --teal-glow: rgba(20, 184, 166, 0.16);
+  --gold: #d6aa5a;
+  --gold-glow: rgba(214, 170, 90, 0.15);
+  --danger: #f43f5e;
+  --success: #22c55e;
+  --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ar);
+  line-height: 1.75;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(20, 184, 166, 0.11), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(214, 170, 90, 0.08), transparent 32%),
+    linear-gradient(rgba(148, 179, 206, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 179, 206, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: embed;
+  display: inline-block;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(7, 14, 26, 0.82);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-glow);
+  border: 1px solid var(--border-strong);
+  padding: 5px 10px;
+  border-radius: 7px;
+  direction: ltr;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.nav-links a:hover {
+  color: var(--teal);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--teal), #0f8e82);
+  color: #041314;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(20, 184, 166, 0.28);
+}
+
+/* Hero Section */
+.hero {
+  padding: 64px 0 48px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(20, 184, 166, 0.09);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+  color: #84ece0;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+  animation: pulse 2.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22); }
+  50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0.04); }
+}
+
+.hero h1 {
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  letter-spacing: -0.4px;
+}
+
+.hero h1 .accent {
+  background: linear-gradient(90deg, var(--teal) 0%, #7dece0 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-desc {
+  color: var(--text-muted);
+  font-size: 15.5px;
+  margin-bottom: 24px;
+  max-width: 590px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: #041314;
+}
+
+.btn-primary:hover {
+  background: #23cbb8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(20, 184, 166, 0.25);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.micro-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #b7cae0;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+/* Interactive Developer Terminal */
+.terminal {
+  background: #050a14;
+  border: 1px solid rgba(148, 179, 206, 0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(20, 184, 166, 0.08);
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-mono);
+}
+
+.terminal-bar {
+  background: #0c1525;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.terminal-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.terminal-dots span:nth-child(1) { background: #ef4444; }
+.terminal-dots span:nth-child(2) { background: #eab308; }
+.terminal-dots span:nth-child(3) { background: #22c55e; }
+
+.terminal-title {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.terminal-body {
+  padding: 16px;
+  height: 315px;
+  overflow-y: auto;
+  font-size: 12.2px;
+  line-height: 1.72;
+  color: #d6e4f2;
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: rgba(148, 179, 206, 0.22);
+  border-radius: 99px;
+}
+
+.term-line {
+  margin-bottom: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-prompt { color: var(--teal); font-weight: 700; }
+.term-gold { color: var(--gold); font-weight: 600; }
+.term-muted { color: #7890aa; }
+.term-green { color: #4ade80; }
+
+.terminal-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  background: rgba(12, 21, 37, 0.9);
+  border-top: 1px solid var(--border);
+}
+
+.cmd-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #9debe2;
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  padding: 4px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cmd-chip:hover {
+  background: var(--teal);
+  color: #041314;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #070e1b;
+  border-top: 1px solid var(--border);
+}
+
+.terminal-input-row input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+/* Section Headers */
+.section {
+  padding: 58px 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--teal);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  direction: ltr;
+  display: inline-block;
+}
+
+.section-header h2 {
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  max-width: 560px;
+  margin-top: 6px;
+}
+
+/* Metrics Strip */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: 13px;
+  padding: 20px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-card.gold {
+  border-top-color: var(--gold);
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 800;
+  color: #fff;
+  direction: ltr;
+  display: inline-block;
+  line-height: 1.2;
+}
+
+.metric-card.gold .metric-value {
+  color: var(--gold);
+}
+
+.metric-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 6px;
+}
+
+.metric-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Verification Channel Cards */
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.channel-card {
+  background: linear-gradient(160deg, rgba(16, 30, 51, 0.9), rgba(9, 17, 30, 0.92));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: all 0.22s ease;
+}
+
+.channel-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+.channel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.channel-platform {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+.plat-yt { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+.plat-tt { background: rgba(20, 184, 166, 0.14); color: #7dece0; border: 1px solid rgba(20, 184, 166, 0.3); }
+.plat-motion { background: rgba(214, 170, 90, 0.15); color: #f1cf88; border: 1px solid rgba(214, 170, 90, 0.32); }
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+.channel-card h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.channel-handle {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--teal);
+  margin-bottom: 8px;
+  display: inline-block;
+  direction: ltr;
+}
+
+.channel-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.channel-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.channel-link:hover {
+  background: var(--teal-glow);
+  border-color: var(--teal);
+  color: #9af3e8;
+}
+
+/* Filter Tabs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: rgba(148, 179, 206, 0.35);
+}
+
+.filter-btn.active {
+  background: var(--teal);
+  color: #041314;
+  border-color: var(--teal);
+}
+
+/* Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.project-card.featured {
+  grid-column: span 2;
+  background: linear-gradient(135deg, rgba(17, 34, 58, 0.92) 0%, rgba(10, 20, 35, 0.95) 60%, rgba(20, 184, 166, 0.08) 100%);
+  border-color: rgba(20, 184, 166, 0.32);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+}
+
+.project-card.hidden {
+  display: none;
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.project-index {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--gold);
+  background: var(--gold-glow);
+  border: 1px solid rgba(214, 170, 90, 0.3);
+  padding: 3px 9px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+.project-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #84ece0;
+  background: var(--teal-glow);
+  padding: 3px 9px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+.project-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 10px;
+  margin-bottom: 3px;
+}
+
+.project-en {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--teal);
+  margin-bottom: 10px;
+  display: block;
+  direction: ltr;
+  text-align: right;
+}
+
+.project-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.project-points {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.project-card.featured .project-points {
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 22px;
+}
+
+.project-points li {
+  font-size: 13.2px;
+  color: #c9d8e8;
+  position: relative;
+  padding-right: 16px;
+}
+
+.project-points li::before {
+  content: "▹";
+  position: absolute;
+  right: 0;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #d6e7f7;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 179, 206, 0.16);
+  padding: 4px 10px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 12.8px;
+  border-radius: 8px;
+}
+
+.btn-arch {
+  background: rgba(20, 184, 166, 0.12);
+  color: #7dece0;
+  border: 1px solid rgba(20, 184, 166, 0.32);
+}
+
+.btn-arch:hover {
+  background: var(--teal);
+  color: #041314;
+}
+
+/* Engineering Labs */
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.lab-card {
+  background: rgba(12, 22, 38, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lab-card:hover {
+  border-color: var(--teal);
+  transform: translateY(-3px);
+}
+
+.lab-card h4 {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.lab-card p {
+  font-size: 12.8px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.lab-link {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--teal);
+  direction: ltr;
+  display: inline-block;
+}
+
+/* Stack Matrix */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.stack-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.stack-box h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stack-list {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  color: #cad9e8;
+}
+
+.stack-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack-list span.mono {
+  font-size: 11.5px;
+  color: var(--teal);
+}
+
+/* Contact CTA */
+.contact-box {
+  background: linear-gradient(135deg, rgba(19, 39, 64, 0.94), rgba(10, 21, 36, 0.96));
+  border: 1px solid rgba(214, 170, 90, 0.32);
+  border-radius: 18px;
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.contact-box h2 {
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.contact-box p {
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.contact-items {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: rgba(7, 14, 26, 0.65);
+  border: 1px solid var(--border);
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.copy-btn {
+  background: rgba(20, 184, 166, 0.14);
+  color: #84ece0;
+  border: 1px solid rgba(20, 184, 166, 0.28);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: var(--teal);
+  color: #041314;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 34px;
+  margin-top: 30px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Architecture Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(3, 7, 15, 0.82);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: min(760px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #0b1526;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+  animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.modal-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #060c17;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 15px;
+  margin: 14px 0 18px;
+  direction: ltr;
+}
+
+.pipe-node {
+  font-family: var(--font-mono);
+  font-size: 11.8px;
+  font-weight: 600;
+  color: #e6f6f4;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  padding: 6px 11px;
+  border-radius: 7px;
+}
+
+.pipe-arrow {
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.modal-block {
+  margin-bottom: 14px;
+}
+
+.modal-block h4 {
+  font-size: 14px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.modal-block p,
+.modal-block li {
+  font-size: 13.5px;
+  color: #c8d8e8;
+}
+
+.modal-block ul {
+  padding-right: 18px;
+  display: grid;
+  gap: 5px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero-grid,
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+  .metrics-grid,
+  .labs-grid,
+  .stack-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .channels-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-card.featured {
+    grid-column: span 1;
+  }
+  .project-card.featured .project-points {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .metrics-grid,
+  .labs-grid,
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-top: 36px;
+  }
+  .contact-box {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">&lt;RAMY.AMER /&gt;</span>
+      <span>رامي عامر</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#proof">القنوات والإثبات</a></li>
+      <li><a href="#projects">مشاريع السيرة الذاتية</a></li>
+      <li><a href="#labs">مختبر التطوير</a></li>
+      <li><a href="#stack">المكدس التقني</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">تواصل مباشر</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>المدينة المنورة • تطوير الأنظمة والذكاء الاصطناعي والأتمتة</span>
+      </div>
+      <h1>
+        أبني <span class="accent">أنظمة تشغيلية ذكية</span> ومحركات محتوى وأتمتة من الصفر حتى الإنتاج
+      </h1>
+      <p class="hero-desc">
+        هندسة برمجية عملية تجمع بين <strong>Python وNode.js وReact</strong>، وتدفقات <strong>n8n</strong>، ونماذج <strong>Gemini AI</strong>، ومحركات الفيديو البرمجية (<strong>Remotion / GSAP / FFmpeg</strong>) — مدعومة بأكثر من 9 سنوات في المبيعات والعقارات وتطوير الأعمال.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">استعراض المشاريع والمعمارية</a>
+        <a href="#proof" class="btn btn-secondary">التحقق من القنوات والأرقام ↗</a>
+      </div>
+      <div class="hero-badges">
+        <span class="micro-badge">Python &amp; Node.js</span>
+        <span class="micro-badge">Gemini API</span>
+        <span class="micro-badge">n8n Automation</span>
+        <span class="micro-badge">Remotion + FFmpeg</span>
+        <span class="micro-badge">Supabase &amp; Vercel</span>
+        <span class="micro-badge">Self-Hosted VPS / PM2</span>
+      </div>
+    </div>
+
+    <!-- Interactive Developer Terminal -->
+    <div class="terminal" aria-label="Interactive Developer Console">
+      <div class="terminal-bar">
+        <div class="terminal-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="terminal-title">ramy@madinah-systems: ~/portfolio</div>
+        <div class="terminal-title">bash</div>
+      </div>
+      <div class="terminal-body" id="terminalOutput"></div>
+      <div class="terminal-commands">
+        <button class="cmd-chip" data-cmd="whoami">whoami</button>
+        <button class="cmd-chip" data-cmd="projects">projects</button>
+        <button class="cmd-chip" data-cmd="channels">channels --verify</button>
+        <button class="cmd-chip" data-cmd="stack">stack</button>
+        <button class="cmd-chip" data-cmd="clear">clear</button>
+      </div>
+      <div class="terminal-input-row">
+        <span class="term-prompt">$</span>
+        <input id="terminalInput" type="text" placeholder="Type a command (help, whoami, projects, channels, stack)..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Verified Metrics & Live Channels Proof -->
+<section class="section" id="proof">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">// 01. PROOF_OF_EXECUTION &amp; VERIFIED_CHANNELS</span>
+        <h2>نتائج قابلة للتحقق المباشر وقنوات تطبيقية حية</h2>
+        <p class="section-sub">
+          الأنظمة المطوّرة ليست نماذج نظرية؛ بل تعمل في بيئات إنتاج فعلية وتُقاس نتائجها علنياً عبر القنوات الرقمية ومشاريع الأعمال.
+        </p>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-value" data-target="60" data-suffix="K+">60K+</span>
+        <div class="metric-label">مشترك على YouTube</div>
+        <div class="metric-meta">قناة @peodrama خلال 4 أشهر</div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value" data-target="9.5" data-suffix="M" data-decimals="1">9.5M</span>
+        <div class="metric-label">مشاهدة خلال 28 يوماً</div>
+        <div class="metric-meta">إنتاج ونشر مؤتمت واختبار أداء</div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value" data-target="74" data-suffix="K+">74K+</span>
+        <div class="metric-label">متابع على TikTok</div>
+        <div class="metric-meta">حساب @ramy.h.amer التطبيقي</div>
+      </div>
+      <div class="metric-card gold">
+        <span class="metric-value">3.5M SAR</span>
+        <div class="metric-label">عقد ضيافة وتجهيز 113 وحدة</div>
+        <div class="metric-meta">تطوير أعمال + حلول رقمية متكاملة</div>
+      </div>
+    </div>
+
+    <div class="channels-grid">
+      <article class="channel-card">
+        <div>
+          <div class="channel-top">
+            <span class="channel-platform plat-yt">YOUTUBE CHANNEL</span>
+            <span class="verified-badge">● قابل للتحقق المباشر</span>
+          </div>
+          <h3>قناة دراما الشعب</h3>
+          <span class="channel-handle">@peodrama</span>
+          <p>
+            بيئة اختبار وإنتاج حقيقية لأنظمة أتمتة المحتوى والسيناريوهات والرفع الذكي وفحص حقوق النشر؛ تجاوزت 60 ألف مشترك وحققت 9.5 مليون مشاهدة خلال 28 يوماً.
+          </p>
+        </div>
+        <a class="channel-link" href="https://www.youtube.com/@peodrama" target="_blank" rel="noopener noreferrer">
+          <span>فتح القناة والتحقق من الإحصائيات</span>
+          <span class="mono">youtube.com/@peodrama ↗</span>
+        </a>
+      </article>
+
+      <article class="channel-card">
+        <div>
+          <div class="channel-top">
+            <span class="channel-platform plat-tt">TIKTOK CHANNEL</span>
+            <span class="verified-badge">● قابل للتحقق المباشر</span>
+          </div>
+          <h3>حساب TikTok التطبيقي</h3>
+          <span class="channel-handle">@ramy.h.amer</span>
+          <p>
+            قناة تطبيقية تجاوزت 74 ألف متابع، تُستخدم لاختبار محركات الفيديوهات القصيرة، وتنسيقات العرض العمودية (9:16)، وقياس التفاعل العضوي للأنظمة المؤتمتة.
+          </p>
+        </div>
+        <a class="channel-link" href="https://www.tiktok.com/@ramy.h.amer" target="_blank" rel="noopener noreferrer">
+          <span>فتح الحساب والتحقق من المتابعين</span>
+          <span class="mono">tiktok.com/@ramy.h.amer ↗</span>
+        </a>
+      </article>
+
+      <article class="channel-card">
+        <div>
+          <div class="channel-top">
+            <span class="channel-platform plat-motion">MOTION ENGINE BRAND</span>
+            <span class="verified-badge">● منتج برمجي حي</span>
+          </div>
+          <h3>سعودي دوم دوم &amp; Motion Studio</h3>
+          <span class="channel-handle">Gumroad Commercial Release</span>
+          <p>
+            نموذج تطبيقي لإنتاج محتوى موشن جرافيك برمجي بالكامل عبر محرك Motion Studio AI، مع إتاحة المحرك كمنتج رقمي مستقل قابل للتشغيل محلياً.
+          </p>
+        </div>
+        <a class="channel-link" href="https://bigram6.gumroad.com/l/motion-studio-ai" target="_blank" rel="noopener noreferrer">
+          <span>معاينة منتج Motion Studio AI</span>
+          <span class="mono">gumroad.com ↗</span>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CV Projects Section -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">// 02. CV_PROJECTS &amp; SYSTEM_ARCHITECTURES</span>
+        <h2>المشاريع التقنية الواردة في السيرة الذاتية</h2>
+        <p class="section-sub">
+          اضغط على <strong>فحص المعمارية التقنية</strong> في أي مشروع لعرض مسار تدفق البيانات، المكونات الخلفية، والقرارات الهندسية.
+        </p>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="تصفية المشاريع">
+        <button class="filter-btn active" data-filter="all">الكل (5)</button>
+        <button class="filter-btn" data-filter="ai-video">الذكاء الاصطناعي والفيديو</button>
+        <button class="filter-btn" data-filter="web">تطبيقات الويب والأنظمة</button>
+        <button class="filter-btn" data-filter="automation">الأتمتة والبنية التحتية</button>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Project 04 Featured: Motion Studio AI -->
+      <article class="project-card featured" data-category="ai-video">
+        <div>
+          <div class="project-head">
+            <span class="project-index">PROJECT 01 · FLAGSHIP PRODUCT</span>
+            <span class="project-status">LIVE ON GUMROAD</span>
+          </div>
+          <h3>Motion Studio AI — محرك إنتاج الموشن جرافيك المحلي</h3>
+          <span class="project-en">Desktop Programmatic Motion Graphics Engine (Windows Portable)</span>
+          <p class="project-desc">
+            بيئة إنتاج فيديو برمجية متكاملة تعمل محلياً على Windows لتحويل الأفكار والسيناريوهات إلى مقاطع موشن جرافيك احترافية متعددة المقاسات (YouTube / TikTok / Instagram) بدون برامج مونتاج تقليدية.
+          </p>
+          <ul class="project-points">
+            <li>محرك Python/Node.js محلي قابل للتوسع مع 9 قوالب موشن جرافيك قابلة للتخصيص.</li>
+            <li>خط أنابيب ذكي بـ Gemini AI لتحويل النصوص إلى مشاهد وحركات كاميرا.</li>
+            <li>توليد التعليق الصوتي العربي ومزامنة حركة الشفاه ومزج الصوت البثي عبر FFmpeg.</li>
+            <li>تحريك الشخصيات والعناصر برمجياً عبر Remotion وGSAP مع مكتبات بيئات مدمجة.</li>
+            <li>تحسين الأداء المحلي عبر تهيئة التقديم المتوازي (`--concurrency` / `--gl=angle`).</li>
+            <li>تغليف المشروع كمنتج رقمي مستقل معروض تجارياً عبر منصة Gumroad.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Gemini AI</span>
+            <span class="tech-tag">Remotion</span>
+            <span class="tech-tag">GSAP</span>
+            <span class="tech-tag">FFmpeg</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-sm btn-arch" data-arch="motion-studio">فحص المعمارية التقنية (Architecture)</button>
+          <a href="https://bigram6.gumroad.com/l/motion-studio-ai" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">رابط المنتج على Gumroad ↗</a>
+        </div>
+      </article>
+
+      <!-- Project 01: Azza Food -->
+      <article class="project-card" data-category="web automation">
+        <div>
+          <div class="project-head">
+            <span class="project-index">PROJECT 02 · FULL-STACK + BOT</span>
+            <span class="project-status">PRODUCTION · VERCEL</span>
+          </div>
+          <h3>مطبخ عزة — نظام إدارة وتشغيل مطعم</h3>
+          <span class="project-en">Azza Food | Storefront, Admin Panel &amp; WhatsApp Automation</span>
+          <p class="project-desc">
+            منظومة تشغيل رقمية متكاملة لمشروع مطعم تجمع بين واجهة الطلبات الإلكترونية، لوحة تحكم الإدارة، وخادم Node.js مؤتمت للرد واستقبال الطلبات عبر واتساب.
+          </p>
+          <ul class="project-points">
+            <li>تطوير الموقع الإلكتروني وتجربة الطلب واختيار الموقع الجغرافي.</li>
+            <li>إنشاء لوحة إدارة مخصصة لإدارة القوائم والطلبات ووظائف التشغيل.</li>
+            <li>بناء بوت واتساب مخصص يعمل عبر Node.js وPM2 لأتمتة خدمة العملاء.</li>
+            <li>ربط الواجهة وقاعدة البيانات وتقليل التدخل اليدوي المتكرر.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">WhatsApp Automation</span>
+            <span class="tech-tag">PM2</span>
+            <span class="tech-tag">Supabase</span>
+            <span class="tech-tag">Vercel</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-sm btn-arch" data-arch="azzafood">فحص المعمارية التقنية</button>
+          <a href="https://azzafood.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">زيارة الموقع الحي ↗</a>
+        </div>
+      </article>
+
+      <!-- Project 02: NOORPATH -->
+      <article class="project-card" data-category="web">
+        <div>
+          <div class="project-head">
+            <span class="project-index">PROJECT 03 · DIGITAL COMMERCE</span>
+            <span class="project-status">PRODUCTION · VERCEL</span>
+          </div>
+          <h3>NOORPATH — منصة الكتب والمنتجات الرقمية</h3>
+          <span class="project-en">NOORPATH | Digital Products &amp; E-Books Platform</span>
+          <p class="project-desc">
+            منصة إلكترونية مخصصة لعرض وبيع الكتب الإلكترونية والمنتجات الرقمية مع واجهة تصفح منظمة وبنية خلفية قابلة للتوسع والمصادقة الآمنة.
+          </p>
+          <ul class="project-points">
+            <li>تصميم وتطوير واجهات متجاوبة سريعة التحميل لعرض الكتب الرقمية.</li>
+            <li>بناء طبقة خلفية (Backend API) وتوثيق المستخدمين عبر Supabase.</li>
+            <li>تنظيم صفحات المنتجات ومسارات التصفح وهيكل قابل للتوسع المستقبلي.</li>
+            <li>نشر مستمر عبر GitHub وVercel مع استقرار عالٍ للأداء.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">React / Vite</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">Node.js API</span>
+            <span class="tech-tag">Supabase</span>
+            <span class="tech-tag">Vercel</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-sm btn-arch" data-arch="noorpath">فحص المعمارية التقنية</button>
+          <a href="https://noorpaths.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">زيارة المنصة الحية ↗</a>
+        </div>
+      </article>
+
+      <!-- Project 05: AutoVideoFactory -->
+      <article class="project-card" data-category="ai-video automation">
+        <div>
+          <div class="project-head">
+            <span class="project-index">PROJECT 04 · CONTENT PIPELINE</span>
+            <span class="project-status">60K+ YT · 74K+ TT</span>
+          </div>
+          <h3>AutoVideoFactory — أنظمة إنتاج وإدارة القنوات المؤتمتة</h3>
+          <span class="project-en">End-to-End Automated YouTube &amp; TikTok Publishing Pipeline</span>
+          <p class="project-desc">
+            خط إنتاج مرئي مؤتمت بالكامل يربط بين توليد السيناريوهات بالذكاء الاصطناعي، إنتاج المشاهد والصوت، بوابة فحص الحقوق قبل النشر العام، وإدارة القنوات.
+          </p>
+          <ul class="project-points">
+            <li>أتمتة توليد الأفكار والسيناريوهات متعددة المشاهد وتفريق الطويل عن Shorts.</li>
+            <li>بوابة تحقق ذكية ترفع الفيديو خاصاً (Private) لفحص الحقوق قبل التحويل للعام.</li>
+            <li>جدولة النشر وإدارة التعليقات المثبتة وتحليل مؤشرات الأداء لتحسين النظام.</li>
+            <li>أثبتت فعاليتها عملياً عبر قناتي @peodrama و@ramy.h.amer.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">n8n</span>
+            <span class="tech-tag">Gemini API</span>
+            <span class="tech-tag">FFmpeg</span>
+            <span class="tech-tag">YouTube API</span>
+            <span class="tech-tag">PM2</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-sm btn-arch" data-arch="autovideo">فحص المعمارية التقنية</button>
+          <a href="https://www.youtube.com/@peodrama" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">التحقق عبر يوتيوب ↗</a>
+        </div>
+      </article>
+
+      <!-- Project 03: n8n & Business Automation -->
+      <article class="project-card" data-category="automation">
+        <div>
+          <div class="project-head">
+            <span class="project-index">PROJECT 05 · INFRA &amp; WORKFLOWS</span>
+            <span class="project-status">SELF-HOSTED · 24/7</span>
+          </div>
+          <h3>محركات الأتمتة وتكامل الأنظمة المؤسسية</h3>
+          <span class="project-en">n8n Workflow Orchestration, APIs &amp; Self-Hosted VPS Stack</span>
+          <p class="project-desc">
+            تصميم وتشغيل بنية أتمتة ذاتية الاستضافة (Self-Hosted) لربط التطبيقات وقواعد البيانات ووكلاء الذكاء الاصطناعي وتقليص الاعتماد على الاشتراكات السحابية المكلفة.
+          </p>
+          <ul class="project-points">
+            <li>تصميم تدفقات عمل متعددة المراحل بـ n8n وربط REST APIs وWebhooks.</li>
+            <li>تشغيل خوادم Docker وPM2 على Contabo VPS وبيئات Linux المحلية 24/7.</li>
+            <li>دمج نماذج الذكاء الاصطناعي السحابية (Gemini) والمحلية (Ollama).</li>
+            <li>تشخيص الأعطال الجذرية وإدارة العمليات الخلفية والأنفاق الآمنة.</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-tag">n8n</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Contabo VPS</span>
+            <span class="tech-tag">Ollama</span>
+            <span class="tech-tag">REST APIs</span>
+            <span class="tech-tag">Linux / PM2</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-sm btn-arch" data-arch="automation">فحص المعمارية التقنية</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Additional Engineering Labs -->
+<section class="section" id="labs">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">// 03. ENGINEERING_LABS &amp; EXTRA_BUILDS</span>
+        <h2>مختبر التطوير ومشاريع تقنية إضافية</h2>
+        <p class="section-sub">
+          تطبيقات ويب ثنائية اللغة، إضافات Python ثلاثية الأبعاد، ومحركات أتمتة إضافية توثّق تنوّع الممارسة البرمجية.
+        </p>
+      </div>
+    </div>
+
+    <div class="labs-grid">
+      <div class="lab-card">
+        <div>
+          <h4>DigitsForge</h4>
+          <p>تطبيق ويب تفاعلي منشور على Vercel مع توثيق بريد إلكتروني مؤتمت وتهيئة كاملة لمحركات البحث وخرائط المواقع.</p>
+        </div>
+        <a class="lab-link" href="https://digitsforge.vercel.app/" target="_blank" rel="noopener noreferrer">digitsforge.vercel.app ↗</a>
+      </div>
+
+      <div class="lab-card">
+        <div>
+          <h4>Dialogue Arsenal</h4>
+          <p>منصة ويب ثنائية اللغة (عربي / إنجليزي) مصممة ببنية React الحديثة ومربوطة بخدمات التحقق والتخزين السحابي.</p>
+        </div>
+        <a class="lab-link" href="https://dialogue-arsenal.vercel.app/" target="_blank" rel="noopener noreferrer">dialogue-arsenal.vercel.app ↗</a>
+      </div>
+
+      <div class="lab-card">
+        <div>
+          <h4>SkyBeasts World Generator</h4>
+          <p>إضافة Python مخصصة لبرنامج Blender 4.4 لتوليد التضاريس والعوالم ثلاثية الأبعاد إجرائياً (Procedural 3D Terrain).</p>
+        </div>
+        <span class="lab-link">Python · Blender 4.4 API</span>
+      </div>
+
+      <div class="lab-card">
+        <div>
+          <h4>Autonomous Engines</h4>
+          <p>تطوير وكلاء متصفح ذكيين ومحرك تصميم مستقل بـ Node.js لتحقيق مبيعات رقمية وأتمتة مهام النشر اليومية.</p>
+        </div>
+        <span class="lab-link">Node.js · AI Agents · Automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technical Stack Matrix -->
+<section class="section" id="stack">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">// 04. TECHNICAL_STACK_MATRIX</span>
+        <h2>المكدس التقني ومنهجية الهندسة</h2>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-box">
+        <h3>الذكاء الاصطناعي والوكلاء</h3>
+        <ul class="stack-list">
+          <li>Google Gemini API <span class="mono">Production</span></li>
+          <li>Ollama Local LLMs <span class="mono">Qwen / Llama</span></li>
+          <li>Multi-Step AI Pipelines <span class="mono">Agents</span></li>
+          <li>AI Coding Workflows <span class="mono">CLI / IDE</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-box">
+        <h3>تطوير الأنظمة والويب</h3>
+        <ul class="stack-list">
+          <li>Python &amp; Node.js <span class="mono">Backend</span></li>
+          <li>React / Vite / TS <span class="mono">Frontend</span></li>
+          <li>Tailwind CSS &amp; JS <span class="mono">UI/UX</span></li>
+          <li>Supabase / PostgreSQL <span class="mono">Database</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-box">
+        <h3>محركات الفيديو والموشن</h3>
+        <ul class="stack-list">
+          <li>Remotion (React Video) <span class="mono">Render</span></li>
+          <li>FFmpeg Audio/Video <span class="mono">CLI Mix</span></li>
+          <li>GSAP Animation <span class="mono">Motion</span></li>
+          <li>Arabic TTS &amp; Lip-Sync <span class="mono">Pipeline</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-box">
+        <h3>الأتمتة والبنية التحتية</h3>
+        <ul class="stack-list">
+          <li>n8n Self-Hosted <span class="mono">Workflows</span></li>
+          <li>Docker &amp; Contabo VPS <span class="mono">Linux</span></li>
+          <li>PM2 Process Manager <span class="mono">24/7</span></li>
+          <li>GitHub &amp; Vercel <span class="mono">CI/CD</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div>
+        <span class="section-kicker">// 05. LET'S_BUILD_TOGETHER</span>
+        <h2>جاهز لتحويل التحديات التشغيلية إلى أنظمة حقيقية</h2>
+        <p>
+          مقيم في <strong>المدينة المنورة، المملكة العربية السعودية</strong> (مؤهل ضمن برنامج التوطين — ابن مواطنة سعودية) ومتاح فوراً لأدوار تطوير الأنظمة، الذكاء الاصطناعي، الأتمتة، وتطوير الأعمال التقنية.
+        </p>
+      </div>
+      <div class="contact-items">
+        <div class="contact-row">
+          <span class="mono">+966 55 795 7877</span>
+          <button class="copy-btn" data-copy="+966557957877">نسخ الرقم</button>
+        </div>
+        <div class="contact-row">
+          <span class="mono">ramyheshamamer@gmail.com</span>
+          <button class="copy-btn" data-copy="ramyheshamamer@gmail.com">نسخ البريد</button>
+        </div>
+        <div class="contact-row">
+          <span class="mono">linkedin.com/in/ramy-h-amer</span>
+          <a class="copy-btn" href="https://linkedin.com/in/ramy-h-amer" target="_blank" rel="noopener noreferrer">فتح LinkedIn ↗</a>
+        </div>
+        <div class="contact-row">
+          <span class="mono">github.com/bigromio</span>
+          <a class="copy-btn" href="https://github.com/bigromio" target="_blank" rel="noopener noreferrer">فتح GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 رامي عامر — جميع الحقوق محفوظة</span>
+    <span class="mono">Built with clean semantic HTML/CSS/JS · Open DevTools (F12) for a dev note</span>
+  </div>
+</footer>
+
+<!-- Architecture Modal -->
+<div class="modal-backdrop" id="archModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <span class="section-kicker" id="modalKicker">// ARCHITECTURE_BLUEPRINT</span>
+        <h3 id="modalTitle" style="font-size: 21px; font-weight: 800;"></h3>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="modal-block">
+      <h4>مسار تدفق النظام (Data &amp; Execution Pipeline)</h4>
+      <div class="pipeline" id="modalPipeline"></div>
+    </div>
+
+    <div class="modal-block">
+      <h4>التحدي والحل الهندسي</h4>
+      <p id="modalSummary"></p>
+    </div>
+
+    <div class="modal-block">
+      <h4>أبرز التفاصيل التقنية المنفذة</h4>
+      <ul id="modalHighlights"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+// 1. Developer DevTools Easter Egg
+console.log(
+  "%c <RAMY.AMER /> %c Systems, AI & Automation Portfolio ",
+  "background:#14b8a6;color:#041314;font-weight:900;padding:6px 10px;border-radius:4px 0 0 4px;",
+  "background:#142840;color:#d6aa5a;font-weight:700;padding:6px 10px;border-radius:0 4px 4px 0;"
+);
+console.log(
+  "Inspecting the code? Respect.\n" +
+  "Stack: Python | Node.js | React | n8n | Gemini API | Remotion | FFmpeg | Supabase | Docker/PM2\n" +
+  "Verified Channels: youtube.com/@peodrama (60K+ subs / 9.5M 28d views) | tiktok.com/@ramy.h.amer (74K+)\n" +
+  "Contact: ramyheshamamer@gmail.com | +966 55 795 7877"
+);
+
+// 2. Interactive Terminal Engine
+const terminalOutput = document.getElementById("terminalOutput");
+const terminalInput = document.getElementById("terminalInput");
+
+const commands = {
+  help: [
+    "<span class='term-gold'>Available commands:</span>",
+    "  <span class='term-prompt'>whoami</span>             → Profile & location summary",
+    "  <span class='term-prompt'>projects</span>           → List shipped CV systems",
+    "  <span class='term-prompt'>channels</span>           → Live verifiable metrics & links",
+    "  <span class='term-prompt'>stack</span>              → Core engineering & infra stack",
+    "  <span class='term-prompt'>clear</span>              → Clear terminal screen"
+  ],
+  whoami: [
+    "<span class='term-gold'>Ramy Amer</span> — Systems, AI & Automation Engineer | Business Developer",
+    "Location : Madinah, Saudi Arabia (Immediate availability)",
+    "Focus    : Turning business bottlenecks into automated full-stack & AI pipelines",
+    "Track    : 9+ yrs Commercial/B2B (3.5M SAR contract) + Production AI/Video Systems"
+  ],
+  projects: [
+    "<span class='term-green'>[01]</span> Motion Studio AI    → Python + Remotion + GSAP + FFmpeg (Gumroad)",
+    "<span class='term-green'>[02]</span> Azza Food System    → React + Admin Panel + PM2 WhatsApp Bot",
+    "<span class='term-green'>[03]</span> NOORPATH Platform   → Digital E-Books Store + Node.js API + Supabase",
+    "<span class='term-green'>[04]</span> AutoVideoFactory    → End-to-End Automated YT/TikTok Pipeline",
+    "<span class='term-green'>[05]</span> n8n & VPS Stack     → Self-Hosted Docker/PM2/Ollama Workflows"
+  ],
+  channels: [
+    "<span class='term-gold'>Verifiable Public Channels:</span>",
+    "  YouTube : <span class='term-green'>@peodrama</span>      → 60K+ subs (4 months) | 9.5M views / 28d",
+    "  TikTok  : <span class='term-green'>@ramy.h.amer</span>   → 74K+ followers (Automated short-form lab)",
+    "  Product : <span class='term-green'>Motion Studio</span>  → bigram6.gumroad.com/l/motion-studio-ai"
+  ],
+  stack: [
+    "<span class='term-gold'>Languages :</span> Python, JavaScript (ES6+), TypeScript, SQL",
+    "<span class='term-gold'>Web/DB    :</span> React, Vite, Node.js, Supabase, Vercel, GitHub",
+    "<span class='term-gold'>AI/Auto   :</span> Google Gemini API, n8n, Ollama (Local LLMs), WhatsApp Bots",
+    "<span class='term-gold'>Video/Ops :</span> Remotion, GSAP, FFmpeg, Docker, PM2, Contabo Linux VPS"
+  ]
+};
+
+function printLines(lines) {
+  lines.forEach(line => {
+    const div = document.createElement("div");
+    div.className = "term-line";
+    div.innerHTML = line;
+    terminalOutput.appendChild(div);
+  });
+  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+}
+
+function runCommand(raw) {
+  const clean = raw.trim().toLowerCase();
+  if (!clean) return;
+  const cmd = clean.split(" ")[0];
+
+  if (cmd === "clear") {
+    terminalOutput.innerHTML = "";
+    return;
+  }
+
+  printLines([`<span class='term-prompt'>ramy@systems:~$</span> ${raw}`]);
+
+  if (commands[cmd]) {
+    printLines(commands[cmd]);
+  } else {
+    printLines([`<span class='term-muted'>Command not found: '${cmd}'. Type 'help' to list commands.</span>`]);
+  }
+}
+
+// Initial boot output
+printLines([
+  "<span class='term-muted'>// Booting ramy-amer.portfolio v2.6 — Ready</span>",
+  "<span class='term-prompt'>ramy@systems:~$</span> whoami",
+  ...commands.whoami,
+  "<span class='term-muted'>Tip: Click any command below or type 'help'.</span>"
+]);
+
+document.querySelectorAll(".cmd-chip").forEach(btn => {
+  btn.addEventListener("click", () => runCommand(btn.dataset.cmd));
+});
+
+terminalInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    runCommand(terminalInput.value);
+    terminalInput.value = "";
+  }
+});
+
+// 3. Project Category Filter
+const filterBtns = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const filter = btn.dataset.filter;
+
+    projectCards.forEach(card => {
+      const cats = card.dataset.category.split(" ");
+      if (filter === "all" || cats.includes(filter)) {
+        card.classList.remove("hidden");
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+  });
+});
+
+// 4. Architecture Blueprints Modal
+const architectures = {
+  "motion-studio": {
+    kicker: "// ARCHITECTURE · MOTION_STUDIO_AI",
+    title: "Motion Studio AI — معمارية محرك إنتاج الفيديو المحلي",
+    pipeline: ["Prompt / Script", "Gemini AI Scene JSON", "Arabic TTS + Lip-Sync", "Remotion + GSAP Render", "FFmpeg Broadcast Mix", "MP4 (16:9 & 9:16)"],
+    summary: "بُني المحرك كأداة سطح مكتب محمولة (Windows Portable) لفصل عملية إنتاج الموشن جرافيك عن برامج المونتاج اليدوية، مع إدارة ذكية لذاكرة المعالج والقرص الصلب المحلي لتسريع التصيير (Rendering) وتصدير قوالب متعددة تلقائياً.",
+    highlights: [
+      "فصل منطق توليد السيناريو والصوت (Python) عن محرك التقديم الحركي (Remotion / React / GSAP).",
+      "إدارة مكتبات شخصيات وبيئات وقوالب متعددة مع موازنة تلقائية لمستوى الموسيقى الخلفية عبر FFmpeg.",
+      "ضبط أعلام المعالجة المتوازية لتجنب اختناق الموارد على الأجهزة القياسية وتحقيق تصدير مستقر.",
+      "تجهيزه كمنتج تجاري قابل للتنصيب والتشغيل المستقل عبر Gumroad."
+    ]
+  },
+  "azzafood": {
+    kicker: "// ARCHITECTURE · AZZA_FOOD_SYSTEM",
+    title: "مطبخ عزة — معمارية المتجر وبوت واتساب المؤتمت",
+    pipeline: ["React Storefront (Vercel)", "Supabase DB & Auth", "Admin Dashboard", "Node.js API (PM2)", "WhatsApp Bot Engine", "Instant Order Sync"],
+    summary: "تهدف المنظومة إلى ربط طلبات العملاء المباشرة عبر الويب وواتساب في دورة تشغيل واحدة تقلل ضياع الطلبات اليدوية وتمنح إدارة المطعم تحكماً لحظياً في القائمة والطلبات.",
+    highlights: [
+      "واجهة عملاء سريعة مستضافة على Vercel مع دعم تحديد الموقع الجغرافي لتسهيل التوصيل.",
+      "خادم خلفي (azzafood-api) مُدار بـ PM2 لضمان استمرارية التشغيل وإعادة الإقلاع التلقائي عند الأعطال.",
+      "أتمتة الردود والاستفسارات وتأكيد الطلبات عبر مكتبات Node.js لواتساب بدون رسوم اشتراكات شهرية مرتفعة."
+    ]
+  },
+  "noorpath": {
+    kicker: "// ARCHITECTURE · NOORPATH_PLATFORM",
+    title: "NOORPATH — معمارية منصة الكتب والمنتجات الرقمية",
+    pipeline: ["React / Vite Frontend", "Auth & Email Verification", "Node.js Backend API", "Supabase PostgreSQL", "Digital Catalog Delivery"],
+    summary: "منصة منتجات رقمية مصممة لتقديم تجربة تصفح وشراء سلسة للكتب الإلكترونية، مع فصل واضح بين طبقة العرض والخدمات الخلفية لتسهيل إضافة منتجات ومزايا جديدة.",
+    highlights: [
+      "واجهة مستخدم منظمة لصفحات الكتب والمنتجات الرقمية بهيكلة سريعة الاستجابة.",
+      "ربط آمن مع Supabase للمصادقة وإدارة بيانات المستخدمين والمنتجات.",
+      "نشر مؤتمت عبر GitHub وVercel لضمان استقرار التحديثات وسرعة الوصول."
+    ]
+  },
+  "autovideo": {
+    kicker: "// ARCHITECTURE · AUTOVIDEO_FACTORY",
+    title: "AutoVideoFactory — خط إنتاج ونشر القنوات المؤتمت",
+    pipeline: ["Topic & Script AI", "Multi-Scene Render", "Private Upload Gate", "Copyright Check", "Auto Public Release", "Analytics Feedback"],
+    summary: "نظام إنتاج محتوى مترابط يدير دورة الفيديو كاملة من كتابة السيناريو وحتى النشر والتحقق من حقوق الملكية، وقد تم التحقق من نتائجه علنياً عبر نمو قناتي @peodrama و@ramy.h.amer.",
+    highlights: [
+      "بوابة رفع ذكية ترفع المقاطع بوضع خاص (Private) أولاً لإتمام فحص الحقوق قبل تحويلها إلى عام (Public).",
+      "فصل خطوط إنتاج الفيديوهات الطويلة عن مقاطع Shorts وTikTok لضبط الإيقاع والمقاسات.",
+      "أتمتة إدارة البيانات الوصفية والتعليقات المثبتة وقياس الأداء لتحسين الحلقات التالية."
+    ]
+  },
+  "automation": {
+    kicker: "// ARCHITECTURE · SELF_HOSTED_AUTOMATION",
+    title: "محركات الأتمتة المؤسسية والبنية ذاتية الاستضافة",
+    pipeline: ["Webhooks / Triggers", "n8n Orchestrator", "Gemini / Ollama AI", "Python / Node Scripts", "External APIs / CRM", "Logs & PM2 Monitor"],
+    summary: "بنية أتمتة مرنة مستضافة ذاتياً على خوادم VPS وLinux لخفض التكاليف التشغيلية مقارنة بخدمات SaaS، مع إمكانية دمج الذكاء الاصطناعي السحابي والمحلي داخل كل مسار عمل.",
+    highlights: [
+      "تشغيل حاويات Docker وعمليات PM2 على خوادم Contabo VPS وبيئات Linux للاستمرارية 24/7.",
+      "بناء مسارات n8n لربط البريد الإلكتروني، قواعد البيانات، بوتات المحادثة، وواجهات APIs.",
+      "تشغيل نماذج لغوية محلية عبر Ollama بجانب Google Gemini API حسب طبيعة المهمة والخصوصية."
+    ]
+  }
+};
+
+const modalBackdrop = document.getElementById("archModal");
+const modalKicker = document.getElementById("modalKicker");
+const modalTitle = document.getElementById("modalTitle");
+const modalPipeline = document.getElementById("modalPipeline");
+const modalSummary = document.getElementById("modalSummary");
+const modalHighlights = document.getElementById("modalHighlights");
+
+function openArchModal(key) {
+  const data = architectures[key];
+  if (!data) return;
+
+  modalKicker.textContent = data.kicker;
+  modalTitle.textContent = data.title;
+  modalSummary.textContent = data.summary;
+
+  modalPipeline.innerHTML = data.pipeline
+    .map((node, i) => `<span class="pipe-node">${node}</span>${i < data.pipeline.length - 1 ? "<span class='pipe-arrow'>→</span>" : ""}`)
+    .join("");
+
+  modalHighlights.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join("");
+  modalBackdrop.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeArchModal() {
+  modalBackdrop.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-arch]").forEach(btn => {
+  btn.addEventListener("click", () => openArchModal(btn.dataset.arch));
+});
+
+document.getElementById("modalClose").addEventListener("click", closeArchModal);
+modalBackdrop.addEventListener("click", e => {
+  if (e.target === modalBackdrop) closeArchModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && modalBackdrop.classList.contains("open")) closeArchModal();
+});
+
+// 5. One-Click Contact Copy
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const val = btn.dataset.copy;
+    const original = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(val);
+      btn.textContent = "تم النسخ ✓";
+      setTimeout(() => (btn.textContent = original), 1600);
+    } catch {
+      btn.textContent = val;
+    }
+  });
+});
+</script>
+</body>
+</html>
